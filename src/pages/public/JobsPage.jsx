@@ -16,7 +16,9 @@ import {
   DollarSign,
   TrendingUp,
   Tag,
-  ArrowRight
+  ArrowRight,
+  Filter,
+  X as XIcon
 } from 'lucide-react';
 
 export function JobsPage() {
@@ -28,6 +30,7 @@ export function JobsPage() {
   const [featuredOnly, setFeaturedOnly] = useState(false);
   const [selectedExp, setSelectedExp] = useState(null);
   const [selectedEmp, setSelectedEmp] = useState(null);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
     setQ(initialQ);
@@ -103,7 +106,21 @@ export function JobsPage() {
           </form>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-100/60 pt-4">
+        <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2 border-t border-slate-100/60 pt-3 sm:pt-4">
+          {/* Mobile filter toggle */}
+          <button
+            type="button"
+            onClick={() => setShowMobileFilters((v) => !v)}
+            className="lg:hidden rounded-full px-4 py-1.5 text-xs font-bold ring-1 ring-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center gap-1.5 transition-all cursor-pointer"
+          >
+            <Filter size={12} />
+            Filters
+            {(selectedExp || selectedEmp) && (
+              <span className="h-4 w-4 rounded-full bg-brand-600 text-white text-[9px] font-bold grid place-items-center">
+                {(selectedExp ? 1 : 0) + (selectedEmp ? 1 : 0)}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setRemoteOnly((v) => !v)}
@@ -149,10 +166,11 @@ export function JobsPage() {
 
       {/* Main column layout */}
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+        {/* Desktop sidebar - always visible on lg+ */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="space-y-4"
+          className="hidden lg:block space-y-4"
         >
           <Card className="p-6 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -204,11 +222,76 @@ export function JobsPage() {
           </Card>
         </motion.div>
 
+        {/* Mobile filter drawer */}
+        <AnimatePresence>
+          {showMobileFilters && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="lg:hidden overflow-hidden"
+            >
+              <Card className="p-4 sm:p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs uppercase font-extrabold tracking-wider text-slate-400">Filters</span>
+                  <button
+                    onClick={() => setShowMobileFilters(false)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
+                  >
+                    <XIcon size={16} />
+                  </button>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-xs font-bold text-slate-700">Experience</label>
+                  <div className="grid grid-cols-4 gap-2">
+                    {['0-1', '1-3', '3-5', '5+'].map((x) => (
+                      <button
+                        key={x}
+                        type="button"
+                        onClick={() => setSelectedExp(selectedExp === x ? null : x)}
+                        className={`rounded-xl px-2 py-2 text-xs font-bold border transition-all duration-200 cursor-pointer text-center ${
+                          selectedExp === x
+                            ? 'bg-brand-50 border-brand-300 text-brand-700'
+                            : 'bg-white border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {x}y
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-xs font-bold text-slate-700">Employment</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {['Full-time', 'Part-time', 'Internship', 'Contract'].map((x) => (
+                      <button
+                        key={x}
+                        type="button"
+                        onClick={() => setSelectedEmp(selectedEmp === x ? null : x)}
+                        className={`text-center rounded-xl px-2 py-2 text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                          selectedEmp === x
+                            ? 'bg-brand-50 border-brand-300 text-brand-700'
+                            : 'bg-white border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {x}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </Card>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Dynamic Jobs List */}
         <div className="space-y-4">
           <motion.div
             layout
-            className="grid gap-4 md:grid-cols-2"
+            className="grid gap-4 grid-cols-1 sm:grid-cols-2"
           >
             <AnimatePresence mode="popLayout">
               {jobs.map((j) => (

@@ -43,13 +43,13 @@ export function SupportPage() {
     >
       <div className="border-b border-slate-100 pb-5 space-y-1">
         <Badge tone="brand" className="px-2.5 py-0.5 text-[10px] font-bold">HELP & ASSISTANCE</Badge>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl flex items-center gap-2">
+        <h1 className="text-xl font-extrabold text-slate-900 tracking-tight sm:text-2xl md:text-3xl flex items-center gap-2">
           <MessageSquare size={26} className="text-brand-600" /> Contact Support
         </h1>
         <p className="text-xs text-slate-450 font-semibold">Submit a ticket or browse commonly asked platform questions.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid gap-5 sm:gap-6 grid-cols-1 lg:grid-cols-[1.2fr_0.8fr]">
         {/* Support Ticket Form */}
         <Card className="p-6 md:p-8 space-y-6">
           <div className="space-y-1">

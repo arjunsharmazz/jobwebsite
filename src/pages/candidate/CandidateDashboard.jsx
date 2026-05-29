@@ -37,19 +37,19 @@ export function CandidateDashboard() {
       className="space-y-8"
     >
       {/* Welcome Board */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-slate-100 pb-5">
+      <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between border-b border-slate-100 pb-4 sm:pb-5">
         <div className="flex items-center gap-3.5">
-          <div className="h-14 w-14 rounded-2xl bg-linear-to-tr from-brand-600 to-cyan-500 text-white grid place-items-center font-bold shadow-lg shadow-brand-500/10">
+          <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-linear-to-tr from-brand-600 to-cyan-500 text-white grid place-items-center font-bold shadow-lg shadow-brand-500/10">
             <User size={24} />
           </div>
           <div>
             <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Workspace Dashboard</div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
               Welcome back, Candidate!
             </h1>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <Badge tone="success" className="px-3 py-1 font-bold text-xs">ACTV-USER</Badge>
           <Badge className="bg-slate-100 border-none font-bold text-xs text-slate-600">ID: candidate-91</Badge>
         </div>
@@ -78,7 +78,7 @@ export function CandidateDashboard() {
       </div>
 
       {/* Grid Content */}
-      <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-6">
           {/* Tracking Timeline */}
           <Card className="p-6 md:p-8 space-y-6">

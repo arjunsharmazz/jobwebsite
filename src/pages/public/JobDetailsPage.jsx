@@ -50,12 +50,12 @@ export function JobDetailsPage() {
       className="space-y-6"
     >
       {/* Back button and page header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-5">
+      <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4 sm:pb-5">
         <div className="space-y-1">
           <div className="text-xs font-bold text-slate-400 flex items-center gap-1">
             <Compass size={12} className="text-slate-400" /> Career Hub / Position Details
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
+          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight sm:text-2xl md:text-3xl">
             {job.title}
           </h1>
           <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
@@ -92,7 +92,7 @@ export function JobDetailsPage() {
       </div>
 
       {/* Details Columns */}
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1fr_360px]">
         {/* Main JD details panel */}
         <div className="space-y-6">
           <Card className="p-6 md:p-8 space-y-6">

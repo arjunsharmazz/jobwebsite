@@ -145,3 +145,50 @@ body::-webkit-scrollbar-thumb {
   transform: translateY(-8px) rotateX(4deg) rotateY(-2deg);
   box-shadow: 0 30px 60px rgba(37, 99, 235, 0.15);
 }
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+  .card-3d:hover {
+    transform: translateY(-4px);
+  }
+
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast {
+    animation: none;
+  }
+}
+
+/* Safe area padding for notched devices */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Better mobile tap targets */
+@media (pointer: coarse) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Mobile touch scroll */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Mobile filter drawer */
+.mobile-filter-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.mobile-filter-drawer {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}

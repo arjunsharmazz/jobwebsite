@@ -125,23 +125,20 @@ export function HomePage() {
   };
 
   return (
-    <div className="space-y-24 pb-12 overflow-visible">
+    <div className="space-y-16 sm:space-y-24 pb-8 sm:pb-12 overflow-visible">
       {/* 3D Background Decorative Floating Mesh Orbs */}
       <div className="relative">
         <div className="absolute -top-20 -left-10 h-80 w-80 rounded-full bg-linear-to-tr from-brand-400/20 to-cyan-400/20 blur-3xl animate-float-slow pointer-events-none" />
         <div className="absolute top-40 -right-20 h-96 w-96 rounded-full bg-linear-to-bl from-purple-400/10 to-indigo-400/20 blur-3xl animate-float-medium pointer-events-none" />
 
         {/* Hero Section */}
-        <motion.section
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="relative overflow-visible rounded-[48px] border border-white bg-linear-to-br from-white/90 via-white/40 to-brand-50/20 px-6 py-12 shadow-soft sm:px-12 sm:py-20 backdrop-blur-md"
+        <section
+          className="relative overflow-visible rounded-3xl sm:rounded-[48px] border border-white bg-linear-to-br from-white/90 via-white/40 to-brand-50/20 px-4 py-8 shadow-soft sm:px-12 sm:py-20 backdrop-blur-md"
         >
           {/* Animated 3D geometric meshes inside Hero */}
           <div className="absolute -top-12 -right-12 w-24 h-24 bg-gradient-to-br from-cyan-400 to-indigo-500 rounded-full blur-xl opacity-30 animate-pulse pointer-events-none" />
           
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div className="max-w-3xl space-y-6">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -162,7 +159,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.1]"
+                className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl leading-[1.1]"
               >
                 Build your next career move with{' '}
                 <span className="text-gradient-brand">clarity & speed.</span>
@@ -182,7 +179,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] max-w-2xl bg-white/60 p-2 rounded-[32px] border border-slate-200/80 shadow-md backdrop-blur-md focus-within:ring-2 focus-within:ring-brand-400 focus-within:border-transparent transition-all duration-300"
+                className="grid gap-3 sm:gap-4 sm:grid-cols-[minmax(0,1fr)_auto] max-w-2xl bg-white/60 p-2 rounded-2xl sm:rounded-[32px] border border-slate-200/80 shadow-md backdrop-blur-md focus-within:ring-2 focus-within:ring-brand-400 focus-within:border-transparent transition-all duration-300"
               >
                 <form
                   className="flex items-center gap-2 pl-3"
@@ -219,7 +216,7 @@ export function HomePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
-                className="grid gap-4 grid-cols-3 max-w-lg pt-4"
+                className="grid gap-3 sm:gap-4 grid-cols-3 max-w-lg pt-3 sm:pt-4"
               >
                 {[
                   { v: '12K+', l: 'Jobs Live', g: 'from-brand-500 to-indigo-500' },
@@ -228,9 +225,9 @@ export function HomePage() {
                 ].map((stat, i) => (
                   <div
                     key={i}
-                    className="p-4 rounded-3xl border border-white/60 bg-white/70 shadow-xs text-center transition-all duration-300 hover:shadow-md hover:border-brand-200"
+                    className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-white/60 bg-white/70 shadow-xs text-center transition-all duration-300 hover:shadow-md hover:border-brand-200"
                   >
-                    <div className={`text-2xl font-bold bg-linear-to-r ${stat.g} bg-clip-text text-transparent`}>
+                    <div className={`text-lg sm:text-2xl font-bold bg-linear-to-r ${stat.g} bg-clip-text text-transparent`}>
                       {stat.v}
                     </div>
                     <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -241,12 +238,12 @@ export function HomePage() {
               </motion.div>
             </div>
 
-            {/* Right-side 3D Glass Interactive Deck */}
+            {/* Right-side 3D Glass Interactive Deck - hidden on mobile */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4, type: 'spring', stiffness: 80 }}
-              className="relative aspect-square max-w-sm mx-auto w-full lg:max-w-none flex items-center justify-center"
+              className="relative aspect-square max-w-sm mx-auto w-full lg:max-w-none hidden lg:flex items-center justify-center"
             >
               {/* Floating element 1 */}
               <div className="absolute inset-0 bg-gradient-to-tr from-brand-400/20 via-transparent to-cyan-300/30 rounded-full filter blur-2xl animate-pulse" />
@@ -317,11 +314,11 @@ export function HomePage() {
               </div>
             </motion.div>
           </div>
-        </motion.section>
+        </section>
       </div>
 
       {/* Designed for high-growth teams */}
-      <section className="space-y-10">
+      <section className="space-y-6 sm:space-y-10">
         <div className="text-center space-y-3">
           <SectionHeading
             title="Designed for high-growth teams"
@@ -334,7 +331,7 @@ export function HomePage() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4"
         >
           {[
             {
@@ -379,7 +376,7 @@ export function HomePage() {
       </section>
 
       {/* Job Categories */}
-      <section className="space-y-8">
+      <section className="space-y-6 sm:space-y-8">
         <SectionHeading
           title="Job categories"
           subtitle="Explore top hiring categories with polished role previews."
@@ -390,7 +387,7 @@ export function HomePage() {
           }
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
           {categories.map((x, i) => (
             <motion.button
               key={x.t}
@@ -401,9 +398,9 @@ export function HomePage() {
               whileHover={{ y: -6 }}
               type="button"
               onClick={() => navigate(`/jobs?q=${encodeURIComponent(x.t)}`)}
-              className="group overflow-hidden rounded-[32px] border border-slate-200/80 bg-white/70 shadow-xs hover:shadow-md hover:border-brand-200/80 transition-all duration-300 text-left cursor-pointer"
+              className="group overflow-hidden rounded-2xl sm:rounded-[32px] border border-slate-200/80 bg-white/70 shadow-xs hover:shadow-md hover:border-brand-200/80 transition-all duration-300 text-left cursor-pointer"
             >
-              <div className="relative h-40 overflow-hidden rounded-t-[32px]">
+              <div className="relative h-28 sm:h-40 overflow-hidden rounded-t-2xl sm:rounded-t-[32px]">
                 <img
                   src={x.img}
                   alt={x.t}
@@ -413,19 +410,19 @@ export function HomePage() {
                   className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                <div className="absolute bottom-4 left-5 text-sm font-bold text-white flex items-center gap-1.5">
+                <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-5 text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
                   <Briefcase size={14} className="text-cyan-400" />
                   {x.t}
                 </div>
               </div>
-              <div className="p-5 text-xs text-slate-500 font-medium">{x.d}</div>
+              <div className="p-3 sm:p-5 text-[10px] sm:text-xs text-slate-500 font-medium">{x.d}</div>
             </motion.button>
           ))}
         </div>
       </section>
 
       {/* Pricing Plans */}
-      <section className="overflow-visible rounded-[48px] border border-slate-900 bg-slate-900 px-6 py-12 text-white shadow-xl sm:px-12 sm:py-16 relative">
+      <section className="overflow-visible rounded-3xl sm:rounded-[48px] border border-slate-900 bg-slate-900 px-4 py-8 text-white shadow-xl sm:px-12 sm:py-16 relative">
         <div className="absolute -top-10 right-20 h-40 w-40 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" />
         
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
@@ -433,7 +430,7 @@ export function HomePage() {
             <Badge tone="brand" className="bg-white/10 text-cyan-300 border-none font-bold py-1">
               Pricing Options
             </Badge>
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl">
               Transparent pricing for teams and individual recruiters.
             </h2>
             <p className="text-sm leading-relaxed text-slate-400">
@@ -451,7 +448,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
             {[
               {
                 name: 'Starter',
@@ -477,9 +474,9 @@ export function HomePage() {
             ].map((plan) => (
               <div
                 key={plan.name}
-                className={`rounded-[32px] border p-6 flex flex-col justify-between transition-all duration-300 ${
+                className={`rounded-2xl sm:rounded-[32px] border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ${
                   plan.featured
-                    ? 'bg-slate-800/80 border-cyan-400/50 shadow-md shadow-cyan-950 ring-1 ring-cyan-400/40 -translate-y-2'
+                    ? 'bg-slate-800/80 border-cyan-400/50 shadow-md shadow-cyan-950 ring-1 ring-cyan-400/40 sm:-translate-y-2'
                     : 'bg-slate-800/30 border-white/5 hover:border-white/10'
                 }`}
               >
@@ -507,12 +504,12 @@ export function HomePage() {
       </section>
 
       {/* What people say */}
-      <section className="space-y-10">
+      <section className="space-y-6 sm:space-y-10">
         <SectionHeading
           title="What people say"
           subtitle="Trusted by candidates and hiring leaders who value clarity, speed, and premium design."
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
           {testimonials.map((x, i) => (
             <motion.div
               key={x.name}
@@ -551,7 +548,7 @@ export function HomePage() {
       </section>
 
       {/* Top Companies */}
-      <section id="companies" className="space-y-8">
+      <section id="companies" className="space-y-6 sm:space-y-8">
         <SectionHeading
           title="Top companies hiring"
           subtitle="Follow verified employers and get alerts for new jobs."
@@ -611,16 +608,16 @@ export function HomePage() {
       </section>
 
       {/* CTA section */}
-      <section className="overflow-hidden rounded-[48px] border border-brand-100 bg-linear-to-tr from-brand-50/50 via-white to-cyan-50/50 px-6 py-12 shadow-soft sm:px-12 sm:py-16 relative">
+      <section className="overflow-hidden rounded-3xl sm:rounded-[48px] border border-brand-100 bg-linear-to-tr from-brand-50/50 via-white to-cyan-50/50 px-4 py-8 shadow-soft sm:px-12 sm:py-16 relative">
         <div className="absolute -bottom-10 -left-10 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none" />
         <div className="absolute -top-10 -right-10 h-64 w-64 rounded-full bg-brand-300/20 blur-3xl pointer-events-none animate-pulse" />
         
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center relative">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center relative">
           <div className="space-y-4">
             <div className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
               Ready for premium hiring?
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
               Launch your next hiring wave with elegance.
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-slate-600">

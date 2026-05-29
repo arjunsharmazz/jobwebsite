@@ -41,20 +41,20 @@ export function RecruiterDashboard() {
       className="space-y-8"
     >
       {/* Welcome header */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-slate-100 pb-5">
+      <div className="flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between border-b border-slate-100 pb-4 sm:pb-5">
         <div className="flex items-center gap-3.5">
-          <div className="h-14 w-14 rounded-2xl bg-linear-to-tr from-brand-600 to-cyan-500 text-white grid place-items-center font-bold shadow-lg shadow-brand-500/10">
+          <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-linear-to-tr from-brand-600 to-cyan-500 text-white grid place-items-center font-bold shadow-lg shadow-brand-500/10">
             <Building size={24} />
           </div>
           <div>
             <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">Workspace Dashboard</div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
               Welcome back, Employer!
             </h1>
           </div>
         </div>
-        <Button variant="glow" size="md" className="rounded-xl font-bold flex items-center gap-1.5 self-start md:self-center">
-          <Plus size={16} /> Post Career Opening
+        <Button variant="glow" size="md" className="rounded-xl font-bold flex items-center gap-1.5 self-start md:self-center text-sm">
+          <Plus size={16} /> Post Job
         </Button>
       </div>
 
@@ -81,7 +81,7 @@ export function RecruiterDashboard() {
       </div>
 
       {/* Grid panels */}
-      <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid gap-5 sm:gap-6 grid-cols-1 md:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-6">
           {/* Active Job Openings list */}
           <Card className="p-6 space-y-5">
