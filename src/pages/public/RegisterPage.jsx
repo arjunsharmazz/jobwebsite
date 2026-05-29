@@ -4,6 +4,7 @@ import { Input } from '../../components/ui/Input.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { AuthShell } from '../../components/ui/AuthShell.jsx';
 import { AuthMarketSnapshot } from '../../components/ui/AuthMarketSnapshot.jsx';
+import { UserPlus, Mail, Lock, User, UserCheck } from 'lucide-react';
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -12,77 +13,90 @@ export function RegisterPage() {
   });
 
   const onSubmit = async () => {
-    // Backend wiring comes next (email verification + OTP).
+    // Proceed to login
     navigate('/login');
   };
 
   return (
     <AuthShell
       sideContent={<AuthMarketSnapshot />}
-      title="Create your account"
-      subtitle="Build your profile, upload resume, apply to jobs, and get real-time status updates."
+      title="Create candidate or employer workspace"
+      subtitle="Register below to upload resumes, apply to live roles, track hiring statistics and shortlist candidate applications."
     >
-      <div className="text-lg font-bold">Create account</div>
-      <div className="mt-1 text-sm text-brand-900/60">
-        Candidate & Recruiter signups with verification flows.
+      <div className="space-y-1">
+        <h2 className="text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-1.5">
+          <UserPlus size={20} className="text-brand-600" /> Create Account
+        </h2>
+        <p className="text-xs text-slate-500 font-semibold">
+          Begin tracking applications and active jobs in premium workflows.
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-3">
-        <div>
-          <label className="text-xs font-semibold text-brand-900/70">Name</label>
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-slate-500 flex items-center gap-1">
+            <User size={12} /> Full name
+          </label>
           <Input
             {...register('name', { required: true })}
-            className="mt-1"
-            placeholder="Your name"
+            className="w-full rounded-xl border-slate-200"
+            placeholder="John Doe"
           />
         </div>
-        <div>
-          <label className="text-xs font-semibold text-brand-900/70">Email</label>
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-slate-500 flex items-center gap-1">
+            <Mail size={12} /> Email address
+          </label>
           <Input
             {...register('email', { required: true })}
-            className="mt-1"
+            className="w-full rounded-xl border-slate-200"
             placeholder="you@example.com"
           />
         </div>
-        <div>
-          <label className="text-xs font-semibold text-brand-900/70">
-            Password
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-slate-500 flex items-center gap-1">
+            <Lock size={12} /> Choose password
           </label>
           <Input
             type="password"
             {...register('password', { required: true })}
-            className="mt-1"
+            className="w-full rounded-xl border-slate-200"
             placeholder="••••••••"
           />
         </div>
-        <div>
-          <label className="text-xs font-semibold text-brand-900/70">Role</label>
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-slate-500 flex items-center gap-1">
+            <UserCheck size={12} /> Join Platform As
+          </label>
           <select
             {...register('role')}
-            className="mt-1 w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-sm text-brand-950 outline-none ring-brand-200 focus:border-brand-300 focus:ring"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-700 outline-hidden ring-brand-100 focus:border-brand-300 focus:ring-4 transition-all"
           >
-            <option value="candidate">Candidate</option>
-            <option value="recruiter">Recruiter</option>
+            <option value="candidate">Candidate Profile</option>
+            <option value="recruiter">Recruiter / Employer</option>
           </select>
         </div>
 
         <Button
           type="submit"
           disabled={formState.isSubmitting}
+          variant="glow"
           size="lg"
-          className="mt-2 w-full"
+          className="w-full rounded-xl font-bold mt-2"
         >
-          Register
+          Sign Up
         </Button>
 
-        <div className="text-center text-sm text-brand-900/60">
+        <div className="text-center text-xs font-bold text-slate-400 border-t border-slate-100 pt-4 mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-brand-700">
-            Login
+          <Link to="/login" className="text-brand-600 hover:text-brand-850">
+            Sign In
           </Link>
         </div>
       </form>
     </AuthShell>
   );
 }
-

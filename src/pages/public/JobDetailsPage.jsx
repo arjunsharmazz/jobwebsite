@@ -4,6 +4,21 @@ import { Badge } from '../../components/ui/Badge.jsx';
 import { Button } from '../../components/ui/Button.jsx';
 import { SectionHeading } from '../../components/ui/SectionHeading.jsx';
 import { getCompanyById, getJobBySlug } from '../../data/mockPortalData.js';
+import { motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  Briefcase,
+  MapPin,
+  Sparkles,
+  DollarSign,
+  Building,
+  Users,
+  Compass,
+  CheckCircle,
+  Lock,
+  Bookmark,
+  Calendar
+} from 'lucide-react';
 
 export function JobDetailsPage() {
   const { slug } = useParams();
@@ -13,14 +28,14 @@ export function JobDetailsPage() {
 
   if (!job) {
     return (
-      <div className="space-y-4">
-        <Card className="p-8 text-center">
-          <div className="text-lg font-bold text-brand-950">Job not found</div>
-          <p className="mt-2 text-sm text-brand-900/65">
-            This listing is not in the demo dataset, or the link is outdated.
+      <div className="space-y-4 max-w-lg mx-auto py-12">
+        <Card className="p-8 text-center space-y-4">
+          <div className="text-lg font-bold text-slate-900">Job position not found</div>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            This listing is not in the demo database, or the link has expired.
           </p>
-          <Button type="button" className="mt-5" onClick={() => navigate('/jobs')}>
-            Back to jobs
+          <Button type="button" variant="primary" className="rounded-xl font-bold" onClick={() => navigate('/jobs')}>
+            Back to job listings
           </Button>
         </Card>
       </div>
@@ -28,125 +43,176 @@ export function JobDetailsPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <div className="text-xs text-brand-800/50">Job details</div>
-          <h1 className="mt-1 text-xl font-bold text-brand-950 sm:text-2xl">
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="space-y-6"
+    >
+      {/* Back button and page header */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-5">
+        <div className="space-y-1">
+          <div className="text-xs font-bold text-slate-400 flex items-center gap-1">
+            <Compass size={12} className="text-slate-400" /> Career Hub / Position Details
+          </div>
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight sm:text-3xl">
             {job.title}
           </h1>
-          <p className="mt-1 text-sm text-brand-900/65">
-            {job.company}
-            {company ? ` · ${company.industry} · ${company.hq}` : ''}
+          <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+            <span className="font-bold text-brand-700">{job.company}</span>
+            {company ? (
+              <>
+                <span>•</span>
+                <span>{company.industry}</span>
+                <span>•</span>
+                <span>HQ {company.hq}</span>
+              </>
+            ) : null}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {job.featured ? <Badge tone="brand">Featured</Badge> : null}
+          <div className="mt-3 flex flex-wrap gap-1.5 pt-2">
+            {job.featured ? (
+              <Badge tone="brand" className="px-2.5 py-0.5 text-[10px] flex items-center gap-0.5 font-bold">
+                <Sparkles size={8} className="fill-brand-200" /> Featured role
+              </Badge>
+            ) : null}
             {job.remote || job.location === 'Remote' ? (
-              <Badge tone="success">Remote</Badge>
+              <Badge tone="success" className="px-2.5 py-0.5 text-[10px] font-bold">Remote</Badge>
             ) : (
-              <Badge>{job.location}</Badge>
+              <Badge className="px-2.5 py-0.5 text-[10px] bg-slate-100 border-none text-slate-600 font-bold">{job.location}</Badge>
             )}
-            <Badge>{job.employment}</Badge>
+            <Badge className="px-2.5 py-0.5 text-[10px] bg-slate-100 border-none text-slate-600 font-bold">{job.employment}</Badge>
           </div>
         </div>
         <Link
           to="/jobs"
-          className="shrink-0 self-start rounded-xl border border-brand-100 bg-white px-3 py-2 text-sm font-semibold text-brand-900 hover:bg-brand-50/70"
+          className="shrink-0 self-start sm:self-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-1.5 shadow-xs transition-colors"
         >
-          Back
+          <ArrowLeft size={14} /> Back to list
         </Link>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <Card className="p-6">
-          <SectionHeading
-            title="Job description"
-            subtitle="Demo copy — replace with API-driven JD."
-          />
-          <div className="mt-4 space-y-3 text-sm leading-relaxed text-brand-900/65">
-            <p>
-              {job.company} is hiring a <strong className="font-semibold text-brand-900">{job.title}</strong> to
-              strengthen their {company?.industry?.toLowerCase() ?? 'core'} roadmap. You will collaborate with
-              cross-functional partners, ship iteratively, and help raise the quality bar for customers.
-            </p>
-            <ul className="list-disc space-y-2 pl-5">
-              <li>Own delivery for key initiatives aligned to team goals.</li>
-              <li>Partner with product, design, and platform teams.</li>
-              <li>Participate in reviews, documentation, and operational excellence.</li>
-              <li>Bring strong fundamentals across: {job.tags.join(', ')}.</li>
-            </ul>
-          </div>
-
-          <div className="mt-6">
-            <SectionHeading title="Skills" subtitle="Highlighted skills for this role." />
-            <div className="mt-3 flex flex-wrap gap-2">
-              {job.tags.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-semibold text-brand-900/75"
-                >
-                  {t}
-                </span>
-              ))}
+      {/* Details Columns */}
+      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+        {/* Main JD details panel */}
+        <div className="space-y-6">
+          <Card className="p-6 md:p-8 space-y-6">
+            <div className="space-y-2 border-b border-slate-100 pb-4">
+              <SectionHeading
+                title="Job Description"
+                subtitle="Explore roles, primary responsibilities and qualifications required."
+              />
             </div>
-          </div>
-        </Card>
-
-        <Card className="h-fit p-6">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <div className="text-xs text-brand-800/50">Compensation</div>
-              <div className="text-lg font-bold text-brand-950">{job.salary}</div>
-            </div>
-            {job.featured ? <Badge tone="brand">Actively hiring</Badge> : null}
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-xl border border-brand-100 bg-brand-50/70 p-3">
-              <div className="text-xs text-brand-800/50">Experience</div>
-              <div className="mt-1 font-semibold text-brand-950">{job.exp}</div>
-            </div>
-            <div className="rounded-xl border border-brand-100 bg-brand-50/70 p-3">
-              <div className="text-xs text-brand-800/50">Location</div>
-              <div className="mt-1 font-semibold text-brand-950">{job.location}</div>
-            </div>
-          </div>
-
-          {company ? (
-            <div className="mt-4 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 text-sm">
-              <div className="text-xs font-semibold text-brand-900/75">About the company</div>
-              <div className="mt-1 font-semibold text-brand-950">{company.name}</div>
-              <div className="mt-1 text-xs text-brand-900/65">
-                {company.industry} · {company.size} employees · HQ {company.hq}
-              </div>
-              <div className="mt-2 text-xs text-brand-800/50">
-                {company.openRoles} open roles (demo)
+            
+            <div className="space-y-4 text-xs leading-relaxed text-slate-600 font-medium">
+              <p>
+                {job.company} is hiring a skilled <strong className="font-semibold text-slate-900">{job.title}</strong> to
+                strengthen their {company?.industry?.toLowerCase() ?? 'core'} roadmap. In this role, you will collaborate with
+                cross-functional partners, ship high-quality features, and help raise the quality bar for customers globally.
+              </p>
+              <div className="space-y-2.5 pt-2">
+                <div className="font-bold text-slate-800 text-sm">Key Responsibilities:</div>
+                <ul className="list-disc space-y-2 pl-5 text-slate-600">
+                  <li>Own end-to-end delivery for key initiatives aligned to engineering goals.</li>
+                  <li>Partner closely with product management, design, and developer relations teams.</li>
+                  <li>Participate in design docs, code reviews, and maintaining operational excellence.</li>
+                  <li>Bring strong, practical fundamentals across core skills: {job.tags.join(', ')}.</li>
+                </ul>
               </div>
             </div>
-          ) : null}
 
-          <div className="mt-5 grid gap-2">
-            <Button
-              type="button"
-              className="w-full"
-              size="lg"
-              onClick={() => navigate('/login')}
-            >
-              Login to apply
-            </Button>
-            <Button type="button" className="w-full" variant="secondary" size="lg">
-              Save job
-            </Button>
-          </div>
-
-          <div className="mt-5 rounded-2xl border border-brand-100 bg-white p-4">
-            <div className="text-xs font-semibold text-brand-900/75">Pro tip</div>
-            <div className="mt-1 text-sm text-brand-900/65">
-              Complete your profile to improve match scores and get shortlisted faster.
+            <div className="space-y-3 pt-4 border-t border-slate-100">
+              <div className="font-bold text-slate-800 text-xs uppercase tracking-wider text-slate-400">Highlighted Stack & Skills</div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {job.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-lg bg-brand-50 border border-brand-100/50 px-3 py-1 text-xs font-bold text-brand-700"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
+
+        {/* Sidebar panels */}
+        <div className="space-y-6">
+          {/* Action deck */}
+          <Card className="p-6 space-y-5">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">Target Stipend / Compensation</div>
+                <div className="mt-1 text-lg font-extrabold text-slate-900 flex items-center gap-0.5">
+                  <DollarSign size={18} className="text-slate-800" />
+                  {job.salary}
+                </div>
+              </div>
+              {job.featured && (
+                <Badge tone="brand" className="px-2 py-0.5 text-[9px] font-bold">Actively Hiring</Badge>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-3.5 space-y-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Min Experience</div>
+                <div className="font-bold text-xs text-slate-850">{job.exp}</div>
+              </div>
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-3.5 space-y-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Location</div>
+                <div className="font-bold text-xs text-slate-850 truncate">{job.location}</div>
+              </div>
+            </div>
+
+            {/* About Company deck */}
+            {company && (
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 space-y-3">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                  <Building size={12} /> Company Profile
+                </div>
+                <div>
+                  <div className="font-bold text-xs text-slate-900">{company.name}</div>
+                  <div className="text-[10px] text-slate-500 mt-0.5">
+                    {company.industry} • {company.size} employees
+                  </div>
+                </div>
+                <div className="text-[10px] font-bold text-brand-700 bg-brand-50 border border-brand-100/50 rounded-lg px-2.5 py-1 w-fit">
+                  {company.openRoles} Open Positions
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-2 pt-2">
+              <Button
+                type="button"
+                variant="glow"
+                className="w-full font-bold flex items-center justify-center gap-1.5 rounded-xl"
+                onClick={() => navigate('/login')}
+              >
+                <Lock size={14} /> Login to Apply
+              </Button>
+              <Button type="button" variant="secondary" className="w-full font-bold flex items-center justify-center gap-1.5 rounded-xl">
+                <Bookmark size={14} /> Bookmark Position
+              </Button>
+            </div>
+          </Card>
+
+          {/* Pro tip card */}
+          <Card className="p-5 border border-brand-100 bg-brand-50/20 backdrop-blur-md">
+            <div className="flex gap-2">
+              <div className="p-1 rounded-lg bg-brand-100 text-brand-700 shrink-0 h-fit">
+                <Sparkles size={14} className="fill-brand-200" />
+              </div>
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-slate-900">Application tip</div>
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  Complete your profile to increase ATS matching scores and stand out to the recruiting managers.
+                </p>
+              </div>
+            </div>
+          </Card>
+        </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
